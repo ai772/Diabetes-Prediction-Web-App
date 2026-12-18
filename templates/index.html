@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نظام الفحص والتنبؤ بالسكري</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="main-card">
+        <div class="header">
+            <h2>نظام التنبؤ الذكي بالسكري</h2>
+            <p>أدخل البيانات والفحوصات الطبية للحصول على التقييم المباشر</p>
+            <p><strong>تنبيه:</strong> هذا التطبيق تعليمي ولا يعد تشخيصًا طبيًا.</p>
+        </div>
+
+        <form action="/predict" method="POST" class="form-grid">
+            <div class="input-group">
+                <label for="pregnancies">عدد مرات الحمل</label>
+                <input type="number" step="1" min="0" max="20" id="pregnancies" name="pregnancies" required placeholder="مثال: 2">
+            </div>
+
+            <div class="input-group">
+                <label for="glucose">مستوى الجلوكوز في الدم</label>
+                <input type="number" step="any" min="0" max="300" id="glucose" name="glucose" required placeholder="مثال: 120">
+            </div>
+
+            <div class="input-group">
+                <label for="blood_pressure">ضغط الدم الانبساطي</label>
+                <input type="number" step="any" min="0" max="150" id="blood_pressure" name="blood_pressure" required placeholder="مثال: 70">
+            </div>
+
+            <div class="input-group">
+                <label for="skin_thickness">سمك طية الجلد</label>
+                <input type="number" step="any" min="0" max="100" id="skin_thickness" name="skin_thickness" required placeholder="مثال: 20">
+            </div>
+
+            <div class="input-group">
+                <label for="insulin">مستوى الإنسولين</label>
+                <input type="number" step="any" min="0" max="900" id="insulin" name="insulin" required placeholder="مثال: 79">
+            </div>
+
+            <div class="input-group">
+                <label for="bmi">مؤشر كتلة الجسم (BMI)</label>
+                <input type="number" step="any" min="0" max="100" id="bmi" name="bmi" required placeholder="مثال: 25.5">
+            </div>
+
+            <div class="input-group">
+                <label for="dpf">دالة التاريخ العائلي (Pedigree)</label>
+                <input type="number" step="any" min="0" max="5" id="dpf" name="dpf" required placeholder="مثال: 0.47">
+            </div>
+
+            <div class="input-group">
+                <label for="age">العمر (بالسنوات)</label>
+                <input type="number" step="1" min="0" max="120" id="age" name="age" required placeholder="مثال: 33">
+            </div>
+
+            <button type="submit" class="submit-btn">تحليل البيانات والتنبؤ</button>
+        </form>
+
+        {% if error_text %}
+            <div class="result-card positive">
+                {{ error_text }}
+            </div>
+        {% endif %}
+
+        {% if prediction_text %}
+            <div class="result-card {% if 'إيجابية' in prediction_text %}positive{% else %}negative{% endif %}">
+                {{ prediction_text }}
+            </div>
+        {% endif %}
+    </div>
+
+</body>
+</html>
